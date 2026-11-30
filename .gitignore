@@ -10,3 +10,6 @@ frontier/odd_*.ms
 skew/deg7/*.out
 skew/deg7/*.log
 skew/deg7/*.sing
+frontier/*.npz
+frontier/*.log
+frontier/even47*

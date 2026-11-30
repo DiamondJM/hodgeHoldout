@@ -58,3 +58,19 @@ Q(h) = h div u - u(h) mod J_f (A h = u(f)) are 44 independent quadrics, independ
    Jacobian part the degree-7 problem still has about 194 000 columns with dense fill.
    Needs a machine with roughly 100 GB or more, or further necessary conditions (the cubic Q_3 of the Clairaut
    tower lowers the regularity only to 6).
+
+### rank-one-biquartic: the whole Y-even case re-derived; mixed parity sized
+`e2_full.py <instance.rec> <p> 'S=Y0**2+Y0*Y1+2*Y1*Y2+3*Y2**2'` builds all E2 quadrics on (J:A)_7 modulo the Euler
+gauge: 123 variables (63 even, 60 odd; K_7^+ = 3, K_7^- = 0 recomputed), 1506 functionals, 924 independent
+quadrics.  The option S= takes the K_7 representatives in C[X]_7 + C[X]_5 * M(Y) (21 candidates = 18 pure-X
+Jacobian + 3), which is what makes benediamond's blocks pure.  `cascade.py` then reproduces his even steps
+exactly (three 8-variable blocks: 13 pure quadrics, multiplicity 48; w_X[Y_1^2]: 6, multiplicity 4; the other
+15 of w_{X,Y}: 71, multiplicity 91) and finishes with the last 21 variables (a and w_{X,X}): 40 independent
+quadrics, dimension 0, multiplicity 3468.  The odd case through the same pipeline: 13 / 61 three times, then
+36 variables with 265 quadrics, dimension 0, multiplicity 2929.
+With arbitrary K_7 representatives the third block has only 5 pure quadrics and the cascade stalls; the direct
+47-variable system (340 quadrics, regularity 4) was too heavy for Singular and msolve here.
+Mixed parity: q^+(e) + q^-(o) = 0 with images of dimensions 432 and 447 spanning 465, and 459 independent
+bilinear equations; no pure quadrics on any small block (18 on all even, 33 on all odd variables).  Open.
+Draft note for discussion 118: `comment-rankone-deg7.md` (not posted).
+
