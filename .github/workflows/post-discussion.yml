@@ -8,7 +8,7 @@ on:
         required: true
         default: create
         type: choice
-        options: [create, reply, update, read, relink, thread]
+        options: [create, reply, update, read, relink, thread, recent]
       body_file:
         description: Path in this repository to the Markdown body
         required: true
@@ -120,6 +120,34 @@ jobs:
           for c in d['comments']['nodes']:
               show(c)
               for r in c['replies']['nodes']: show(r, '    ')
+          PY
+              ;;
+            recent)
+              # comments newer than target_id (ISO date) across the most recently updated discussions of the main repository
+              rc=0
+              gh api graphql -f query='
+              query { repository(owner: "hodge-computer", name: "sextics") {
+                discussions(first: 40, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {
+                  number title id updatedAt comments(last: 12) { nodes {
+                    id url createdAt lastEditedAt author { login } bodyText
+                    replies(last: 12) { nodes { id url createdAt lastEditedAt author { login } bodyText } } } } } } } }' > /tmp/recent.json || rc=1
+              SINCE="${TARGET_ID:-2000-01-01}" python3 - >> "$out" <<'PY'
+          import json, os
+          ds = json.load(open('/tmp/recent.json'))['data']['repository']['discussions']['nodes']
+          since = os.environ['SINCE']
+          for d in ds:
+              lines = []
+              def show(c, indent=''):
+                  if c['createdAt'] < since and (c.get('lastEditedAt') or '') < since: return
+                  a = (c['author'] or {}).get('login', '?')
+                  lines.append(f"{indent}--- {a} {c['createdAt'][:16]} {c['url'].split('#')[-1]} id={c['id']} len={len(c['bodyText'])}")
+                  lines.append(indent + c['bodyText'][:700].replace('\n', ' '))
+              for c in d['comments']['nodes']:
+                  show(c)
+                  for r in c['replies']['nodes']: show(r, '    ')
+              if lines:
+                  print(f"=== discussion {d['number']} {d['title']} id={d['id']} updated={d['updatedAt'][:16]}")
+                  print('\n'.join(lines))
           PY
               ;;
           esac
