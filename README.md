@@ -83,3 +83,11 @@ still be attached by hand.
 
 Pending by hand: the solver note on the cycle-q2 thread (node `DC_kwDOVLOOJc4BKauq`) still says its scripts are
 available on request. `attachments/cycle-tangent-solver.zip` is ready to attach to that comment in the browser.
+
+## State on 2026-11-30
+
+No new upstream solves (67 of 82). benediamond confirmed our Frobenius data on four-plus-two-residual with his own
+certified engine and now states deg D >= 7 there. `frontier/NOTES.md` records the check of the recent threads
+and two computations: rank-one-biquartic (degree seven: Y-even and purely Y-odd denominators excluded, mixed
+parity open; draft note `comment-rankone-deg7.md`, not posted) and one-reflection-skew (the 26-variable
+character system is reproduced but too large for this machine).

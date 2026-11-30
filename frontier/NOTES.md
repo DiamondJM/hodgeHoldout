@@ -70,6 +70,7 @@ quadrics, dimension 0, multiplicity 3468.  The odd case through the same pipelin
 36 variables with 265 quadrics, dimension 0, multiplicity 2929.
 With arbitrary K_7 representatives the third block has only 5 pure quadrics and the cascade stalls; the direct
 47-variable system (340 quadrics, regularity 4) was too heavy for Singular and msolve here.
+Both cascades give identical counts and multiplicities at p = 32003.
 Mixed parity: q^+(e) + q^-(o) = 0 with images of dimensions 432 and 447 spanning 465, and 459 independent
 bilinear equations; no pure quadrics on any small block (18 on all even, 33 on all odd variables).  Open.
 Draft note for discussion 118: `comment-rankone-deg7.md` (not posted).
