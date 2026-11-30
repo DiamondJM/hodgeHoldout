@@ -19,7 +19,7 @@ where the two quadratic maps have images of dimensions 432 and 447 that together
 - The block counts depend on the representatives of $K_7$. With arbitrary representatives the third $w_{Y,XY}$ block has only 5 pure quadrics.
 - The blocks "$w_{Y_b}$ of bidegree $(2,0)$" alone keep the point $w=L(X)\,\partial_{Y_b}$. It is not a solution: the other equations remove it.
 
-**Reproduction.** Two scripts, inline in the next reply because the link policy rules out a repository link: `e2_full.py` builds the 1506 quadrics on the 123 variables (90 seconds), and `cascade.py` runs the block eliminations with Singular (5 minutes for the even case, 90 seconds for the odd case). They need python-flint, NumPy, SymPy and Singular; msolve was used for item 1.
+**Reproduction.** The attached `rank-one-biquartic-deg7.zip` has the scripts and a README with the commands. `e2_full.py` builds the 1506 quadrics on the 123 variables (90 seconds), and `cascade.py` runs the block eliminations with Singular (5 minutes for the even case, 90 seconds for the odd case). They need python-flint, NumPy, SymPy and Singular; msolve was used for item 1.
 
 Credit: `kejace` for $E_1$ and $K_7$; `benediamond` for the $E_2$ reduction, the block cascade and the even-case steps, which this note completes and transfers to the odd case; `fqlx` for the earlier reductions; `Robertboy18` for the quadratic invariant. Prepared with Claude Code assistance; no independent human review or Lean verification is claimed.
 
