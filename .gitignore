@@ -4,3 +4,9 @@ cycleq2/*.out
 fourplustwo/frobenius/run*.log
 fourplustwo/frobenius/out*.txt
 fourplustwo/frobenius/test_*.txt
+frontier/*.out
+frontier/*.sing
+frontier/odd_*.ms
+skew/deg7/*.out
+skew/deg7/*.log
+skew/deg7/*.sing
