@@ -30,8 +30,19 @@ variables (dim R_14^- = 744), matching his count.  msolve: the reduced Groebner 
 contains a pure power of every variable, at p = 1009 and at p = 32003 (15 s each); Singular slimgb agrees
 (dim 0, multiplicity 1416).  Hilbert function (1, 18, 137, 528, 732, 0): the system is semi-regular.
 So the projective locus is empty: with his steps 1-3, no Y-even degree-7 denominator exists for this instance.
-Purely Y-odd denominators (`odd` family, 60 parameters after the Euler gauge): 447 independent quadrics;
-a direct msolve run ran out of memory (regularity 4 in 60 variables).  `blocks.py` tries his block cascade.
+
+### rank-one-biquartic, purely Y-odd degree-7 denominators: EXCLUDED
+An odd D lies in J_7 (kejace: K_7^- = 0), so D = w(F) with w_X of bidegree (1,1) and w_Y of bidegree (2,0) or
+(0,2); the Euler gauge D -> D + 6 Y_k F is fixed by dropping the coefficient of X_0 Y_k in w_{X_0}: 60 parameters,
+447 independent quadrics (`e2_jacobian.py ... odd`).  A direct msolve run ran out of memory, so `blocks.py` uses
+the block cascade of benediamond's even case: a block of variables is eliminated when the combinations of the
+quadrics supported on that block alone already have no common zero.
+ * the coefficients of X_a Y_k in (w_X0, w_X1, w_X2), k = 0, 1, 2: three blocks of 8 variables with 13 pure
+   quadrics each, Singular: dimension 0, multiplicity 61.  So w_X = 0.
+ * the remaining 36 variables (w_Y) with all quadrics restricted: dimension 0.
+(With the gauge fixed outside the block the 9-variable blocks keep the gauge point w_i = X_i Y_k; the blocks
+"w_{Y_b} of bidegree (2,0)" alone keep the spurious point w = L(X) d/dY_b, which the other equations kill.)
+Remaining for degree 7 on this instance: denominators with both parities nonzero.
 
 ### one-reflection-skew, item 1: reproduced and sized, NOT finished
 `skew/deg7/e2.py`: E1 on the character (0,0) has dimension 28 = 2 (f S_1) + 19 (Jacobian) + 7; the quadrics

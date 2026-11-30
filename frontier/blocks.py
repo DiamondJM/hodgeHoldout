@@ -37,22 +37,22 @@ def pure(T):
         if comb: res.append(comb)
     return res
 def empty(T, qs):
+    """True if the quadrics qs have only the zero solution in the variables T (Singular: affine dimension 0)."""
     Tl = sorted(T)
-    with tempfile.TemporaryDirectory() as d:
-        fin, fout = os.path.join(d, 'i.ms'), os.path.join(d, 'o.ms')
-        body = ',\n'.join('+'.join((f'{x}*{vs[a]}^2' if a == b else f'{x}*{vs[a]}*{vs[b]}') for (a, b), x in sorted(q.items())) for q in qs)
-        open(fin, 'w').write(','.join(vs[i] for i in Tl) + f'\n{P}\n' + body + '\n')
-        subprocess.run(['msolve', '-f', fin, '-o', fout, '-g', '1', '-t', '2'], check=True, timeout=1200)
-        s = open(fout).read()
-    lead = re.findall(r'^\[?1?\*?([A-Za-z]\w*)\^(\d+),?\]?:?$', s, re.M)
-    return {v for v, e in lead} >= {vs[i] for i in Tl}
+    body = ',\n'.join('+'.join((f'{x}*{vs[a]}^2' if a == b else f'{x}*{vs[a]}*{vs[b]}') for (a, b), x in sorted(q.items())) for q in qs)
+    prog = f'ring r = {P}, ({",".join(vs[i] for i in Tl)}), dp;\nideal I = {body};\nideal G = slimgb(I);\nprint(dim(G)); print(vdim(G));\nquit;\n'
+    out = subprocess.run(['Singular', '-q'], input=prog, capture_output=True, text=True, timeout=3000).stdout.split()
+    print(f'    Singular: dim {out[0]}, multiplicity {out[1]}', flush=True)
+    return out[0] == '0'
 for rx in sys.argv[2:]:
+    if rx.startswith('zero:'):          # variables already shown to vanish in an earlier run
+        alive -= {i for i in alive if re.search(rx[5:], vs[i])}; print('set to zero:', rx[5:], flush=True); continue
     T = {i for i in alive if re.search(rx, vs[i])}
     if not T: print(f'block /{rx}/: no variables left'); continue
     qs = pure(T)
     if len(qs) < len(T):
         print(f'block /{rx}/: {len(T)} variables, only {len(qs)} pure quadrics: not decided'); continue
     ok = empty(T, qs)
-    print(f'block /{rx}/: {len(T)} variables, {len(qs)} pure quadrics ->', 'ELIMINATED' if ok else 'not empty / not decided')
+    print(f'block /{rx}/: {len(T)} variables, {len(qs)} pure quadrics ->', 'ELIMINATED' if ok else 'not empty / not decided', flush=True)
     if ok: alive -= T
 print('variables left:', len(alive), ' '.join(vs[i] for i in sorted(alive))[:300])

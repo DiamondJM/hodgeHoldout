@@ -42,9 +42,9 @@ if family == 'pureX':
     params = [(i, m) for i in range(3) for m in X2]
 elif family == 'odd':
     # D = w(F) odd under Y -> -Y: w_X of bidegree (1,1), w_Y of bidegree (2,0) or (0,2).  The Euler gauge
-    # D -> D + 6 Y_k F (w -> w + Y_k * Euler) is fixed by dropping the coefficient of Y_k^2 in w_{Y_k}.
-    params = [(i, m) for i in range(3) for m in XY] + \
-             [(i, m) for i in range(3, 6) for m in X2 + Y2 if m != tuple(2 if j == i else 0 for j in range(6))]
+    # D -> D + 6 Y_k F (w -> w + Y_k * Euler) is fixed by dropping the coefficient of X_0 Y_k in w_{X_0}.
+    params = [(i, m) for i in range(3) for m in XY if not (i == 0 and m[0] == 1)] + \
+             [(i, m) for i in range(3, 6) for m in X2 + Y2]
 else: raise SystemExit('unknown family')
 npar = len(params)
 pairs = [(a, b) for a in range(npar) for b in range(a, npar)]
