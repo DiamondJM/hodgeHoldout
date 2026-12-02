@@ -75,3 +75,38 @@ Mixed parity: q^+(e) + q^-(o) = 0 with images of dimensions 432 and 447 spanning
 bilinear equations; no pure quadrics on any small block (18 on all even, 33 on all odd variables).  Open.
 Draft note for discussion 118: `comment-rankone-deg7.md` (not posted).
 
+
+## Degree seven by character on the instances with diagonal symmetry (2026-12-02)
+Tools: `e2_char.py` (E2 quadrics split by the characters of the diagonal group, weights mod 6 and mod 7;
+non-Jacobian classes of (J:A)_7 found character by character), `pure_char.py` (each class alone, msolve),
+`class_cascade.py` (classes in the full system), `fixed_d.py` (complete fixed-denominator test in one character),
+`explore.py` (search for coordinate blocks), `symm.py`, `locus.py`.
+
+Diagonal groups (projective order): cyclic-triple-residual 18, klein-coupled-character 14, off-paired 36,
+reflection-coupled-residual 4, one-reflection-skew / four-plus-two / quadric-contact 24; order 2 (only tau) for
+rank-one-biquartic, diagonal-permutation, short-power-presentation, dense-rational, eight-plane,
+quadratic-cubic-pullback, polarized-k3.
+
+Single-character (semi-invariant) degree-7 denominators, second-order condition, p = 1009:
+ * cyclic-triple-residual: (J:A)_7 = J_7; 120 variables in 18 classes; ALL 18 EMPTY (also at p = 32003).
+ * reflection-coupled-residual: (J:A)_7 = J_7; classes 18 / 22 / 38 / 42 with 117 / 132 / 281 / 274 quadrics;
+   the first three empty directly; the invariant class after removing the block "coefficient of Y2^2 in w_X"
+   (3 variables, 5 pure quadrics, dim 0): 39 variables, 239 quadrics, basis 5183 elements, EMPTY with exact and
+   with probabilistic linear algebra.  Same at p = 32003.  (The direct 42-variable run reached 12 GB.)
+ * klein-coupled-character: (J:A)_7 = J_7; 14 classes; 10 empty; NOT empty: three classes of 11 variables
+   (irreducible curve of degree 8 each, the same three quadrics) and the class of 24 (projective dimension 3,
+   degree 72).  Reason: D = l * delta(F) with delta diagonal; F has nine monomials, the nine classes
+   [A l^2 x^m] satisfy six relations, so three quadrics remain on P^4.  Complete fixed-denominator test for
+   D = X0 delta(F) at four F_1009-points of the curve: inconsistent (630 unknowns, 3783 equations, rank 571 vs
+   572); control source X1 F_X0 solvable.
+ * off-paired: 171 variables (51 non-Jacobian classes in (J:A)_7!) in 32 classes; 26 empty, 6 a curve of degree 8.
+Mixed characters: in every full system no class has a quadric supported on it alone (class_cascade eliminates
+nothing): 921 (cyclic-triple), 909 (klein), 1025 (off-paired), 948 (reflection-coupled) independent quadrics.
+Coordinate-block search (`explore.py`) on reflection-coupled, diagonal-permutation, short-power: nothing usable
+(short-power: the two non-Jacobian classes go at once: 2 variables, 3 pure quadrics).
+Order-2 instances have two classes of 60 variables: too large here (regularity 4 or 5).
+
+Drafts (not posted): `comment-cyclic-triple-deg7.md` (155), `comment-reflection-coupled-deg7.md` (154),
+`comment-klein-deg7.md` (116), `comment-skew-deg7.md` (127, sizing note; a 128 GB run was started by the user
+on 2026-12-01 with `skew/deg7/run_big.sh`).  Zips: `attachments/degree7-characters.zip`,
+`attachments/one-reflection-skew-deg7.zip`.

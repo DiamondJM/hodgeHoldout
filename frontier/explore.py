@@ -4,7 +4,7 @@ Candidate blocks (names w{i}_{exponents}: coefficient of that monomial in the co
   fixed variable x_k in the monomial, component i in a group, cofactor in a group;  fixed monomial, i in a group;
   fixed component, monomial of a given type.  Groups: X = {0,1,2}, Y = {3,4,5}, all.
 A candidate is eliminated when its pure quadrics (see cascade.py) have only the zero solution.
-usage: python3 explore.py system.npz [zero:REGEX ...] [maxvars=N] [timeout=SECONDS]
+usage: python3 explore.py system.npz [zero:REGEX ...] [keep:FILE.ms] [maxvars=N] [timeout=SECONDS]
 """
 import sys, re, itertools, subprocess, time
 import numpy as np
@@ -16,6 +16,8 @@ opts = dict(maxvars=40, timeout=600)
 for a in sys_argv[2:]:
     if a.startswith('zero:'):
         T = {i for i in alive if re.search(a[5:], names[i])}; alive -= T; print('set to zero:', a[5:], len(T), flush=True)
+    elif a.startswith('keep:'):        # keep only the variables listed on the first line of an .ms file
+        kp = set(open(a[5:]).readline().strip().split(',')); T = {i for i in alive if names[i] not in kp}; alive -= T; print('kept', len(alive), 'variables', flush=True)
     elif '=' in a: k, v = a.split('='); opts[k] = int(v)
 def parse(nm):
     m = re.match(r'w(\d)_(\d{6})$', nm)

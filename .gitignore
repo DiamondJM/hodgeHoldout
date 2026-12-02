@@ -13,3 +13,6 @@ skew/deg7/*.sing
 frontier/*.npz
 frontier/*.log
 frontier/even47*
+frontier/*_class*.ms
+frontier/*_class*.out
+frontier/rcr_inv39*
