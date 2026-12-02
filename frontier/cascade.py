@@ -35,7 +35,7 @@ def singular_dim(T, ins, R):
     body = ',\n'.join('+'.join((f'{x}*{names[pairs[c][0]]}^2' if pairs[c][0] == pairs[c][1] else f'{x}*{names[pairs[c][0]]}*{names[pairs[c][1]]}')
                                 for c, x in zip(ins, row) if x) for row in R)
     prog = f'ring r = {P}, ({",".join(names[i] for i in Tl)}), dp;\nideal I = {body};\nideal G = slimgb(I);\nprint(dim(G)); print(vdim(G));\nquit;\n'
-    out = subprocess.run(['Singular', '-q'], input=prog, capture_output=True, text=True, timeout=6000).stdout.split()
+    out = subprocess.run(["Singular", "-q"], input=prog, capture_output=True, text=True, timeout=globals().get("opts", {}).get("timeout", 6000)).stdout.split()
     return int(out[0]), int(out[1])
 for step in sys.argv[2:]:
     mode, _, rx = step.rpartition(':')
