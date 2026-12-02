@@ -89,5 +89,6 @@ available on request. `attachments/cycle-tangent-solver.zip` is ready to attach 
 No new upstream solves (67 of 82). benediamond confirmed our Frobenius data on four-plus-two-residual with his own
 certified engine and now states deg D >= 7 there. `frontier/NOTES.md` records the check of the recent threads
 and two computations: rank-one-biquartic (degree seven: Y-even and purely Y-odd denominators excluded, mixed
-parity open; draft note `comment-rankone-deg7.md`, not posted) and one-reflection-skew (the 26-variable
+parity open; note `comment-rankone-deg7.md` posted 2026-12-02 as a reply to benediamond in discussion 118, node
+`DC_kwDOVLOOJc4BMkCP`, discussioncomment-20070543; `attachments/rank-one-biquartic-deg7.zip` is to be attached by hand) and one-reflection-skew (the 26-variable
 character system is reproduced but too large for this machine).
