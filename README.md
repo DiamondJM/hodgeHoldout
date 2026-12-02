@@ -92,3 +92,12 @@ and two computations: rank-one-biquartic (degree seven: Y-even and purely Y-odd 
 parity open; note `comment-rankone-deg7.md` posted 2026-12-02 as a reply to benediamond in discussion 118, node
 `DC_kwDOVLOOJc4BMkCP`, discussioncomment-20070543; `attachments/rank-one-biquartic-deg7.zip` is to be attached by hand) and one-reflection-skew (the 26-variable
 character system is reproduced but too large for this machine).
+
+## Live comments, checked 2026-12-02
+
+All ten of our live comments were read back: none contains inline code or a collapsed block, each carries a zip
+attachment, and none still says "on request" or "inline". The inline-code reply on discussion 120
+(node `DC_kwDOVLOOJc4BLznZ`) no longer exists. Upstream wants scripts as zip attachments, not inline.
+Every live comment has now been edited in the browser (by `benediamond`, or by `DiamondJM` to add the zip to the
+rank-one-biquartic note), **so none of them may be overwritten from the local `comment*.md` files any more**,
+including the tangent-solver note `DC_kwDOVLOOJc4BKauq`.
