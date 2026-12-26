@@ -152,13 +152,59 @@ Delta_W (e.g. the collision locus of singular fibres, or norms from the trace). 
 results from bounded searches say nothing about cycle-hesse, and this route will not produce a
 certificate unless the ansatz is informed by an existence argument.
 
-## 8. Next steps (plan)
+## 8. The discriminant divisor cannot seed (sketch; one input checked: `disc_fibre.py`)
 
-1. *Geometric seed on the discriminant.* A class supported on pi^{-1}(Delta_W) has residue in
-   H^2 of the vanishing-cycle double cover of Delta_W. A seed needs that cover's holomorphic
-   2-forms, in character chi, to map nontrivially to the sector; book 4.4 then propagates.
-   Compute the cover's geometric genus and its character decomposition.
-2. *Existence-type primitive, cycle-three style, for the twisted sector.* Find a covering family
-   of curves in W along which the restricted elliptic surface has no holomorphic 2-forms in
-   character chi (rather than none at all). That would replace "rational elliptic surface" by a
-   character-wise vanishing, and the trace argument would go through for chi.
+**Checked.** At random F_32003-points of Delta_W, for t = 1 and t = 0, the fibre cubic has exactly one
+singular point, of multiplicity 1, and g2 != 0. So the general fibre over Delta_W is an irreducible
+nodal cubic (Kodaira I1). Reducible cubics have >= 2 singular points; Singular's count gives
+node 1, cusp 2, conic+line or triangle 3.
+
+**Argument.** Let D = pi^{-1}(Delta_W), an irreducible threefold, with resolution D~.
+
+- D~ is birational to a conic bundle over a resolution of Delta_W (it normalizes the nodal fibres).
+  Holomorphic forms are birational invariants and pull back along rationally connected
+  fibrations, so H^{2,0}(D~) = rho^* H^{2,0}(Delta~).
+- For beta = rho^* alpha and any gamma in H^{1,3}(Z):
+
+      int_Z i_* beta ^ gamma  =  int_{Delta~} alpha ^ j^* pi_*(gamma).
+
+  Here pi_* gamma is in H^{0,2}(W-bar) = 0, because W-bar is rational. Use compatible models; the
+  correction terms live over curves in W, and pi is flat with 1-dimensional fibres there.
+- So D contributes no (3,1) class, and in particular no seed.
+
+The vanishing-cycle picture (residue in H^2(Delta', L) on the double cover that resolves the
+sign of the vanishing cycle) concerns weight -2 classes of H_4^BM(D). These die in the pure
+H^4(Z). The same argument kills every divisor whose general fibre over its image in W is rational.
+
+## 9. What the PDE framework misses (sketch)
+
+The searches of sections 6-7 take beta in E = H^1 of the *complete* fibre cubics. So they only
+detect support on divisors that are **vertical** for Z -> W, i.e. pi^{-1}(Sigma) for a surface Sigma.
+
+A **horizontal** divisor (a multisection, mapping finitely onto W) becomes, on the generic fibre, a
+finite set of points P. Exactness then has to be tested in the larger system
+E_P = H^1(C - P) (0 -> E -> E_P -> Q^P_0(-1) -> 0); E itself never sees it.
+
+cycle-three's support is of this kind. The surface corollary makes the invariant part of H^2(S_c)
+algebraic, and curves on S_c other than fibres are multisections of the elliptic fibration. This,
+more than ansatz size, explains why the calibration on the cycle-three target failed.
+
+For cycle-hesse, the candidate seeds are now:
+
+1. **Vertical over a surface Sigma not inside Delta_W.** Through H^1(Sigma, E)^{2,0}, a base 1-form
+   times the fibre form, in character chi.
+2. **Horizontal (multisections).** For example the flex 9-section (Hessian ∩ U), or the 3-sections
+   u_i = 0 (hyperplane sections, so they contribute only h^2). Via Leray over the c-plane, a
+   horizontal D meets S_c in curves Gamma_c. Its (3,1) image comes either from the chi-component of
+   [Gamma_c] in NS(S_c) (needs NS(S_c)_chi != 0), or from an Abel-Jacobi / normal-function
+   extension term.
+
+## 10. Next steps (plan)
+
+1. *Picard number of S_c in character chi.* Count points on S_c and its mu_3-twists over
+   F_{p^k} (p = 1 mod 3), get the Frobenius characteristic polynomial on the 12-dimensional
+   chi-part, and bound rho_chi (Tate plus van Luijk with two primes). If NS(S_c)_chi != 0 for
+   general c, those curves are the natural seed; if it is 0, horizontal seeds must work through
+   normal functions.
+2. *Extend `reduce2.py` to E_P* for an explicit multisection (start with flexes). Re-run the
+   cycle-three calibration there first.
