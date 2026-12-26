@@ -74,3 +74,63 @@ Work with the genus-one fibration X/P -> W = (b, c1, c2), fibre = the cubic U_t.
   the j-level surfaces.
 - (II) *Multisections* ("moving points"), in the spirit of fqlx's moving-point criterion for
   one-reflection-skew (discussion 127, 2026-12-22).
+
+## 6. The PDE, set up and validated (2026-12-26)
+
+**Base and bundle (checked: `vchart.py`, `gm_weierstrass.py`, `validate_gm.py`).**
+Use base W = A^3 with (b, c1, c2) = (v0^2, v1/v0, v2/v0), v_i = Y_i/X_i (the quotient by v -> -v, under
+which the target is invariant). The fibre is the plane cubic with coefficients
+a = 1+b^3, b' = 1+c1^6 b^3, c = 1+c2^6 b^3, d = c1 b/2, e = c1 c2 b/2, f = c2 b/2, m = t.
+The fibre residue omega = [Omega/U] is a *constant* multiple of dx/y on the Jacobian
+y^2 = 4x^3 - g2 x - g3 with g2 = 27 S, g3 = 27 T (Aronhold S, T; then Delta = 27^3 (S^3 - T^2)).
+`validate_gm.py` checks this against a direct Griffiths-Dwork reduction on the general cubic, in all
+10 coefficient directions at two random points mod p. The rank-2 Gauss-Manin system E on the basis
+(e1, e2) = ([dx/y], [x dx/y]) is the pull-back of the flat (g2, g3) system (matrices in
+`gm_weierstrass.pkl`, denominators g2^3 - 27 g3^2).
+
+**The equation.** In these coordinates the fourfold target is, up to a constant,
+
+    tau = b (1 + c1 + c2) nabla_t(e1) db dc1 dc2        (twist-free: v0 = sqrt(b) cancels).
+
+It is supported on pi^{-1}(Sigma) (plus the coordinate divisors at infinity) iff
+tau = nabla_b beta_b + nabla_c1 beta_1 + nabla_c2 beta_2 with beta in E over W - (Sigma u Delta_W).
+The mu_3 = <h^2> character fixes the b-exponents mod 3 of each beta (`pde_search.py`).
+
+**Discriminant (checked: `disc_shape.py`).** g2, g3 and Delta_W lie in Q[T, c1, c2] with T = b^3.
+Delta_W is irreducible of total degree 60 (deg_T 12, deg_c 48) at both t = 0 and t = 1.
+
+**First searches (checked: `pde_search.py`, `search_log.txt`).** The ansatz is beta_i = Laurent
+polynomial in (b, c1, c2), optionally divided by 1+c1+c2, so poles are only along b = 0, c_i = 0 and
+1+c1+c2 = 0. The identity is tested at random points mod 2^31-1. Up to 6400 unknowns:
+**no primitive**, for
+
+- the target tau at t = 1;
+- the first-variation source s = b(1+c1+c2) e1 db dc at random t;
+- the calibration source b^2 e1 db dc at t = 0.
+
+This source is h-invariant, so cycle-three's theorem says it is exact.
+
+The calibration failure is the informative part: exactness needs poles along Delta_W. That is
+consistent with cycle-three's mechanism, where along each moving rational curve the primitive has
+poles at the singular fibres. With Delta_W of degree 60, a dense ansatz N/Delta_W would need about
+10^5 unknowns, so the 3-variable dense search stops here.
+
+**Why the c-directions must mix in (sketch).** For fixed (c1, c2), the b-line part of the
+fibration is the elliptic surface S_c (book 4.2) with Weierstrass degrees (9, 18) <= (12, 18) in b.
+So chi = 3, and the holomorphic 2-forms are e1 db and b e1 db. The source s restricted to S_c is
+(1+c1+c2) b e1 db: a nonzero holomorphic 2-form, never exact along a single b-line. Any primitive,
+for s or for tau = nabla_t s, has to use beta_1 and beta_2 essentially.
+
+## 7. Next steps (plan)
+
+1. *Reduce to two variables.* Over K = Q(c1, c2), compute the Gauss-Manin system V of
+   H^1(A^1_b - (Delta_c u {0}), E). For mu_3-character chi this is the omega-eigenpart of H^2(S_c)
+   plus residues at the 36 singular fibres. Then ask whether tau in nabla_c1 V + nabla_c2 V. Poles
+   along Delta_W are then automatic (they are the punctures), and the unknowns live in V,
+   about 70 x (degree in c).
+2. *Geometric version of the same question.* A class supported on pi^{-1}(Delta_W) has residue in
+   H^2 of Delta_W with coefficients in the vanishing-cycle line L. Its sign is resolved on a double
+   cover of Delta_W. A seed needs h^{2,0} of that cover, in character chi, to map nontrivially;
+   book 4.4 propagation then supplies the rest. Compute the double cover's geometric genus and
+   character decomposition.
+3. Calibrate on cycle-three's own target (t = 0) before trusting any negative result.

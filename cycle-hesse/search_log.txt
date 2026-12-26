@@ -1,0 +1,4 @@
+target=inv t=0 unknowns=6400 rows=6480 rank(A)=3680 rank(A|tau)=3681 -> no primitive in this ansatz  [build 33s, rank 73s]
+target=inv t=1 unknowns=6400 rows=6480 rank(A)=3680 rank(A|tau)=3681 -> no primitive in this ansatz  [build 35s, rank 70s]
+target=s t=rand unknowns=6000 rows=6080 rank(A)=3450 rank(A|tau)=3451 -> no primitive in this ansatz  [build 31s, rank 61s]
+target=T t=1 unknowns=6000 rows=6080 rank(A)=3450 rank(A|tau)=3451 -> no primitive in this ansatz  [build 30s, rank 61s]
