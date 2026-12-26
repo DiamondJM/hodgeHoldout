@@ -208,3 +208,52 @@ For cycle-hesse, the candidate seeds are now:
    normal functions.
 2. *Extend `reduce2.py` to E_P* for an explicit multisection (start with flexes). Re-run the
    cycle-three calibration there first.
+
+## 11. Picard number of S_c in the target's character (checked: `picard.py`, `picard_post.py`, `picard_log.txt`)
+
+**Method.** Count points on the Jacobian surface J_c: y^2 = 4x^3 - g2(T)x - g3(T), T = b^3. It has
+the same H^2 and the same rho as S_c, and it is smooth: for good c all singular fibres are I1 and
+the fibre at b = infinity is smooth. The symmetry sigma: b -> eps b splits H^2 = V_1 (10) +
+V_eps (12) + V_eps^2 (12). Lefschetz for Frob^k o sigma^j gives the eigen-traces from twisted
+fibre sums, using PARI's ellcard over F_{13^k}, k <= 6, one fibre per Frobenius orbit.
+
+Newton's identities plus the functional equation conj(q_m) = q_{12-m}/q_0, with
+q_0 = q_6/conj(q_6), give Q(T) = char poly of Frob/p on V_eps. The roots of unity among its roots
+bound rho_chi over F_p-bar (unconditional), hence rho_chi in characteristic 0 for any lift of c,
+hence for general c.
+
+**Checks.**
+- Tr(F^k | V_1)/p^k = 2 for all k <= 6 and every c, as it must be: V_1 is the H^2 of the
+  rational elliptic surface J_c/sigma, so every eigenvalue is p times a root of unity.
+- All 24 roots of R = Q conj(Q) lie on the unit circle (deviation < 1e-61).
+- p = 7 is bad for t = 1: the b = 0 fibre, the Hesse cubic with m = 1, is singular mod 7.
+
+**Results at p = 13, t = 1:**
+
+| c       | roots of unity in V_eps (factors of R)            | bound on rho_chi |
+|---------|---------------------------------------------------|------------------|
+| (7, 7)  | (T-1)^2 (T+1)^2  [one +1 and one -1 in V_eps]     | <= 2 |
+| (4, 10) | (T+1)^2 (T^2-T+1)^2                               | <= 3 |
+| (10, 5) | (T^2-T+1)  [one primitive 6th root]               | <= 1 |
+| (6, 5)  | (T^2-T+1)                                         | <= 1 |
+
+**Conclusion (rigorous).** rho_chi(S_c) <= 1 for general c. So NS(S_c) contributes at most one
+Z[eps]-rank in the target's character, and rho(S_c) <= 10 + 2 = 12 (MW rank of J_c <= 10).
+
+**Open, with suggestive evidence.** Every sample has at least one root of unity in V_eps, and which
+sixth root of unity occurs varies with c. Frobenius on a unitary (Hermitian) eigenspace has no
+parity constraint forcing such a root, unlike the orthogonal case behind "rho(K3/F_p-bar) is even".
+That suggests a genuine algebraic class in V_chi for every c: a rank-1 Z[eps]-local system of
+curve classes over the c-plane with mu_6 monodromy, i.e. a mu_6-twisted section of J_c not
+pulled back from J_c/sigma. Unproved.
+
+**If it exists, what it gives.** The curves are defined over a cyclic cover B' of the c-plane that
+trivializes the monodromy. A horizontal divisor swept by them contributes (3,1) classes through
+H^{2,0}(B') in the matching isotypic part. That is a concrete, checkable seed criterion: branch
+data of B' -> B.
+
+**Next.**
+- (a) Find the class: search for a section of J_c over F_{13^k}(b) with x(b) of degree <= 6
+  containing b-exponents not divisible by 3.
+- (b) Or a second prime (p = 19, about an hour per c) to see whether some c gives 0. That would
+  give rho_chi = 0 generically and rule out NS seeds.
