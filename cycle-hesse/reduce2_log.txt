@@ -1,0 +1,18 @@
+target=T t=1 level=2 unknowns=2520 (blocks 56 x c-monomials 45), form degree <= 92, generators deg <= 69
+  point 1: dim of level-2 quotient = 144, rows in this character = 24, target nonzero in V_c: True
+  points=139 rows=3336 rank(A)=2520 rank(A|tau)=2521 -> no primitive in this ansatz  [build 12s, rank 12s]
+target=inv t=0 level=2 unknowns=2160 (blocks 48 x c-monomials 45), form degree <= 91, generators deg <= 68
+  point 1: dim of level-2 quotient = 144, rows in this character = 22, target nonzero in V_c: True
+  points=130 rows=2860 rank(A)=2160 rank(A|tau)=2161 -> no primitive in this ansatz  [build 10s, rank 8s]
+target=inv t=0 level=2 unknowns=7200 (blocks 120 x c-monomials 60), form degree <= 103, generators deg <= 80
+  point 1: dim of level-2 quotient = 144, rows in this character = 22, target nonzero in V_c: True
+  points=428 rows=9416 rank(A)=5240 rank(A|tau)=5241 -> no primitive in this ansatz  [build 81s, rank 171s]
+target=c3 t=0 level=2 unknowns=2160 (blocks 48 x c-monomials 45), form degree <= 91, generators deg <= 68
+  point 1: dim of level-2 quotient = 144, rows in this character = 22, target nonzero in V_c: True
+  points=130 rows=2860 rank(A)=2160 rank(A|tau)=2161 -> no primitive in this ansatz  [build 7s, rank 7s]
+target=c3 t=0 level=2 unknowns=8640 (blocks 80 x c-monomials 108), form degree <= 103, generators deg <= 80
+  point 1: dim of level-2 quotient = 144, rows in this character = 22, target nonzero in V_c: True
+  points=513 rows=11286 rank(A)=8640 rank(A|tau)=8641 -> no primitive in this ansatz  [build 92s, rank 323s]
+target=T t=1 level=2 unknowns=9504 (blocks 88 x c-monomials 108), form degree <= 104, generators deg <= 81
+  point 1: dim of level-2 quotient = 144, rows in this character = 24, target nonzero in V_c: True
+  points=517 rows=12408 rank(A)=9504 rank(A|tau)=9505 -> no primitive in this ansatz  [build 102s, rank 440s]

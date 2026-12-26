@@ -121,16 +121,44 @@ So chi = 3, and the holomorphic 2-forms are e1 db and b e1 db. The source s rest
 (1+c1+c2) b e1 db: a nonzero holomorphic 2-form, never exact along a single b-line. Any primitive,
 for s or for tau = nabla_t s, has to use beta_1 and beta_2 essentially.
 
-## 7. Next steps (plan)
+## 7. Two-variable reduction (checked: `reduce2.py`, `reduce2_log.txt`)
 
-1. *Reduce to two variables.* Over K = Q(c1, c2), compute the Gauss-Manin system V of
-   H^1(A^1_b - (Delta_c u {0}), E). For mu_3-character chi this is the omega-eigenpart of H^2(S_c)
-   plus residues at the 36 singular fibres. Then ask whether tau in nabla_c1 V + nabla_c2 V. Poles
-   along Delta_W are then automatic (they are the punctures), and the unknowns live in V,
-   about 70 x (degree in c).
-2. *Geometric version of the same question.* A class supported on pi^{-1}(Delta_W) has residue in
-   H^2 of Delta_W with coefficients in the vanishing-cycle line L. Its sign is resolved on a double
-   cover of Delta_W. A seed needs h^{2,0} of that cover, in character chi, to map nontrivially;
-   book 4.4 propagation then supplies the rest. Compute the double cover's geometric genus and
-   character decomposition.
-3. Calibrate on cycle-three's own target (t = 0) before trusting any negative result.
+**Method.** Keep beta_1 and beta_2 (the c-directions) as a bounded ansatz: polynomial in b, Laurent
+in c, optionally divided by Delta_W. Leave beta_b completely free. Then
+tau - nabla_c1 beta_1 - nabla_c2 beta_2 must vanish in V_c = H^1(A^1_b - Delta_c, E), the
+Gauss-Manin system of the elliptic surface over the b-line. That is a one-variable condition,
+imposed at random numeric points (c1, c2) mod p. Because E has unipotent local monodromy along
+Delta, a form with pole order <= L is b-exact iff it is nabla_b of something with pole order <= L-1.
+So each point needs one linear-algebra problem of size about 300.
+
+- The discriminant's degree no longer matters, since beta_b may have any poles along Delta_W.
+- Each point gives 22-24 equations in the target's character (of 72 = 2 x 36 punctures).
+- Results do not change as the generator margin grows. The positive control is consistent.
+
+**Results.** Up to 9504 unknowns: **no primitive** for
+
+- the cycle-hesse target at t = 1;
+- the calibration b^2 e1 db dc at t = 0;
+- the **cycle-three target itself**, tau_c3 = b^2 nabla_a e1 db dc at t = 0. This is A = X0^3 Y0^3
+  transported to this chart, and it is proved supported (merged solution).
+
+Every run has full column rank, so the c-ansatz injects into V and never reaches the target.
+
+**Conclusion.** Bounded ansaetze of this shape miss a primitive that is known to exist. This
+matches cycle-three's solution.md: `rbajaj5`'s bounded-denominator exclusion, and a primitive
+built by polynomial integration along a curve family plus a finite trace, which "may have other
+poles". The beta_1, beta_2 it produces evidently need c-denominators beyond monomials and
+Delta_W (e.g. the collision locus of singular fibres, or norms from the trace). So negative
+results from bounded searches say nothing about cycle-hesse, and this route will not produce a
+certificate unless the ansatz is informed by an existence argument.
+
+## 8. Next steps (plan)
+
+1. *Geometric seed on the discriminant.* A class supported on pi^{-1}(Delta_W) has residue in
+   H^2 of the vanishing-cycle double cover of Delta_W. A seed needs that cover's holomorphic
+   2-forms, in character chi, to map nontrivially to the sector; book 4.4 then propagates.
+   Compute the cover's geometric genus and its character decomposition.
+2. *Existence-type primitive, cycle-three style, for the twisted sector.* Find a covering family
+   of curves in W along which the restricted elliptic surface has no holomorphic 2-forms in
+   character chi (rather than none at all). That would replace "rational elliptic surface" by a
+   character-wise vanishing, and the trace argument would go through for chi.
