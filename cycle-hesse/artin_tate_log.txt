@@ -1,0 +1,9 @@
+# NOTE: N = 6, 12, 24 are NOT admissible (E8 Frobenius orders at p = 13 do not divide them); see NOTES section 13.
+p=13 t=1 c=(10,5): algebraic (cyclotomic) part [(T**2 - T + 1, 1)]; transcendental degree 22
+   N=6: #Br * |disc NS| = {2: 10, 3: 17, 41: 2}
+   N=12: #Br * |disc NS| = {2: 16, 3: 25, 5: 4, 41: 2}
+   N=24: #Br * |disc NS| = {2: 28, 3: 45, 5: 4, 41: 2, 3433: 2, 8039: 2}
+p=13 t=1 c=(6,5): algebraic (cyclotomic) part [(T**2 - T + 1, 1)]; transcendental degree 22
+   N=6: #Br * |disc NS| = {2: 12, 3: 15, 7: 2, 19: 2}
+   N=12: #Br * |disc NS| = {2: 26, 3: 15, 7: 2, 19: 2, 239: 2}
+   N=24: #Br * |disc NS| = {2: 34, 3: 15, 7: 2, 19: 2, 239: 2, 383: 2, 43943: 2, 173617: 2}

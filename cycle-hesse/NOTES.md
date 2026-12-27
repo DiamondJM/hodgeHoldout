@@ -296,3 +296,64 @@ sections meet O at least once, and not only over the sigma-fixed fibres.
 2. *Shrink the general-pole system.* Fix the pole's T-value by enumerating it over a small prime
    field, giving 18 unknowns with a cheaper Groebner basis per value. Or eliminate mu by hand
    (lam divides g2 q^4 + 12 X0^2 - 12 T X1 X2).
+
+## 13. Artin-Tate (sketch; `artin_tate.py`, `artin_tate_log.txt`). Superseded by section 14
+
+Over F_Q, Q = p^N, the formula #Br * |disc NS(F_Q)| = Q^alpha * prod_{beta != 1} (1 - beta), with
+alpha(J_c) = 2, needs N such that *every* root-of-unity eigenvalue becomes 1. Two conditions follow:
+
+- In V_eps the root of unity has order 6.
+- In V_1 (the E8 part) Frobenius has order up to 15-30 at p = 13. For example, (8, 9) has a
+  degree-8 cyclotomic factor and (2, 10) has Phi_3^2 Phi_5^2.
+
+So N = 6 or 12, as first tried, is not admissible. At admissible N (for example 48 at (10, 5)),
+large new square factors appear (Br grows), and the identity
+|disc| = 3^9 m^2 / (4 i^2) for MW ⊇ E8(3) + A2(m) leaves m unconstrained. Artin-Tate does not
+decide rho_chi or m. Section 14 makes the question moot.
+
+## 14. rho_chi = 0 for general (t, c): no twisted classes, no twisted sections (checked: `picard.py`, `picard_post.py`, `rou_eig.py`, `picard_log.txt`)
+
+More samples at p = 13, t = 1 (`rou_eig.py` reads off which roots of unity are eigenvalues of
+Frob/p on V_eps itself):
+
+| c        | det(F/p on V_eps) | root-of-unity eigenvalues on V_eps   |
+|----------|-------------------|--------------------------------------|
+| (10, 5)  | 1                 | e^(i pi/3)                           |
+| (6, 5)   | 1                 | e^(i pi/3)                           |
+| (8, 9)   | 1                 | e^(i pi/3)                           |
+| (2, 10)  | 1                 | -1                                   |
+| (8, 5)   | -1                | 1, -1 (x3)                           |
+| (11, 11) | -1                | -1 (x3), e^(5 i pi/3)                |
+| (6, 8)   | -1                | -1 (x2), e^(5 i pi/3)                |
+| **(4, 1)** | 1               | **none**: R = Q conj(Q) is irreducible of degree 24, all roots on the unit circle (1e-61) |
+
+**Consequence (rigorous, unconditional).**
+- At c = (4, 1), every class in NS(J_c over F_13-bar) has Frobenius eigenvalue p times a root of
+  unity, so NS(J_c over F_13-bar)_chi = 0.
+- Specialization NS(char 0) -> NS(F_13-bar) is injective and sigma-equivariant, and p = 13 splits
+  in Q(eps). So rho_chi(J_(4,1) over Q-bar) = 0.
+- The Picard number of a general member is at most that of any member, so rho_chi = 0 for general
+  (t, c).
+- Hence **NS(S_c)_chi = 0**: J_c has no purely twisted sections at all. This is consistent with
+  every search in section 12 coming back empty.
+
+The earlier always-a-root-of-unity pattern was coincidental. 7 of 8 samples have one, and the
+eigenvalue varies with c. Hodge theory predicted this: an algebraic class in the Q(eps)-rank-12
+part V_eps with Hodge numbers (1, 10, 1) must be orthogonal to two independent periods, so it
+imposes two conditions on the two-dimensional c-plane. Twisted classes occur only at isolated c.
+
+**What this rules out.** Seeds through curve classes: a horizontal divisor D whose fibres Gamma_c
+have nonzero chi-component in NS(S_c), with or without monodromy (the "H^{2,0}(B')" mechanism of
+section 11). Hence also cycle-three's mechanism.
+
+**What remains** (section 9): a horizontal D must work through the Abel-Jacobi / extension term.
+In the language of E_P = H^1(C - P):
+- a holomorphic 2-form beta on the multisection D;
+- pushed through the extension class of E_P, which is the infinitesimal invariant of the normal
+  functions P_i - O of the multisection points;
+- must give tau modulo exact forms.
+
+Since H^{2,0}(W-bar) = 0, beta is never a pullback from W. Only the individual sheets' normal
+functions matter, not their trace, and the trace is all that NS(S_c) sees. Multisections whose
+point differences are torsion (the flex 9-section) contribute tr(beta) ^ nabla nu = 0. Hyperplane
+sections contribute only h^2.
