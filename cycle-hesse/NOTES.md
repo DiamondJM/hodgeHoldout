@@ -394,3 +394,54 @@ sections contribute only h^2.
    when the machine restarted. No result yet.
 3. *Vertical over a surface Sigma not inside Delta_W.* Bounded searches (sections 6 and 7) are
    uninformative by nature.
+
+## 16. The coordinate K3 fibrations: NS = U + A2(2), all from u_i = 0 (checked: `k3_picard.py`, `k3sec.gp`, `sections_k3.py`, `k3_sections_origin.py`, `k3_log.txt`)
+
+K_{v0,v1} is the elliptic K3 eta^2 = xi^3 + Aw xi + Bw over the v2-line (section 15).
+
+**Upper bound (rigorous).**
+- Setup: point counts over F_{5^k}, k <= 10, at the six good points of F_5^2. The functional
+  equation's sign is fixed by consistency: the wrong sign puts roots off the unit circle by 0.17.
+- Result: at (2, 1) and (3, 4) the 20-dim part has characteristic polynomial
+  (T-1)(T+1) * (irreducible of degree 18), so rho(F_5-bar) = 4. The other good points are special
+  (6 or 8).
+- Hence rho(K_{v0,v1}) <= 4 for general (v0, v1, t).
+
+**Artin-Tate at (2, 1).**
+- Over F_25 every root of unity becomes 1, and #Br * |disc NS| = 12.
+- Br has square order and MW is even with minimum norm >= 4, which forces NS = U + A2(2) and Br = 0.
+- A brute-force search over F_25 then finds exactly the six height-4 sections. The control with a
+  planted section passes.
+
+**Characteristic 0.** At a random point mod 32003, sections with deg xi <= 2 form a zero-dimensional
+set of exactly 6 points. So the generic MW contains six height-4 sections, giving rank 2,
+rho = 4 and MW = A2(2).
+
+**Their origin.**
+- The line u2 = 0 meets every fibre cubic of K_{v0,v1} in three points P_1, P_2, P_3, independent
+  of v2: the roots of (1+v0^6) r^3 + 1/2 v0 v1 r^2 + (1+v1^6), with r = u0/u1.
+- Their differences d_ij are non-torsion: a K3 with only I1 fibres has torsion-free MW and no
+  height-0 sections. They sum to zero and are permuted by the cubic's Galois group, so they span
+  rank 2. With rho <= 4, **NS(K_{v0,v1}) ⊗ Q = U + <d_ij> rigorously** for general (v0, v1, t).
+- The six sections found are the d_ij. Their field of definition matches the binary cubic's
+  splitting type at 8 of 8 random points (types 1^3, 1+2 and 3 all occur).
+
+**Consequence (sketch).**
+- Curves on K_{v0,v1} have classes in span(F, P_1, P_2, P_3). So the NS-route (E_2^{2,2})
+  contribution of any horizontal divisor for this fibration equals that of a combination of
+  vertical divisors and the divisor {u2 = 0}, weighted by forms on the S3-cover B' = {cubic's root}.
+- {u2 = 0} is the exceptional divisor over the surface Sigma = {X2 = Y2 = 0} ∩ X (v2 = Y2/X2 blows
+  up X2 = Y2 = 0). B' is the image of Sigma.
+- The Gysin map of a P^1-bundle E -> Sigma factors through H^0(Sigma): pi_* j_* = i_* rho_*. So it
+  gives only [Sigma] = h^2. Hence **no seed through NS of the coordinate K3 fibrations**, by the
+  cyclic symmetry for all three.
+
+**Status of the seed question.**
+- Closed:
+  - NS-routes for the radial fibration (sections 11 and 14) and for the three coordinate K3
+    fibrations (this section);
+  - the discriminant divisor (section 8);
+  - divisors over curves of the r-plane (section 4).
+- Open:
+  - Abel-Jacobi / extension terms of horizontal divisors (section 14);
+  - vertical divisors over surfaces Sigma ⊂ W outside Delta_W (section 9.1).
