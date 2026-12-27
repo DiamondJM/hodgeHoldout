@@ -257,3 +257,42 @@ data of B' -> B.
   containing b-exponents not divisible by 3.
 - (b) Or a second prime (p = 19, about an hour per c) to see whether some c gives 0. That would
   give rho_chi = 0 generically and rule out NS seeds.
+
+## 12. Hunting the twisted section (checked: `sections.py`, `twisted_sections.py`, `twisted_sections2.py`, `to_msolve.py`, `sections_log.txt`)
+
+**Purely twisted sections.** NS(S_c)_chi != 0 iff the Mordell-Weil group of J_c has a nonzero element
+P with P + sigma P + sigma^2 P = O. Equivalently, the twisted abelian surface
+A = ker(Res_{F(b)/F(T)} E -> E) has a rational point. Such sections form the lattice L_chi, a
+rank-2 lattice with an order-3 isometry, i.e. A2(m). Its minimal height is m = 6 + 2 P.O for the
+minimal vector.
+
+**Collinearity.** For such P the three points P(b), P(eps b), P(eps^2 b) on the fibre over T lie on
+one line y = lam X + mu. So the cubic 4X^3 - g2 X - g3 - (lam X + mu)^2 has the b-conjugates of
+x(b) = x0 + b x1 + b^2 x2 as its roots. This gives
+lam^2 = 12 x0, g2 + 2 lam mu + 4 s2 = 0, g3 + mu^2 = 4 s3: 10 unknowns instead of 17.
+
+**Checks.**
+- The positive control (g2, g3 built from a random twisted section) yields exactly 6 solutions,
+  through both Singular and the msolve bridge.
+- The invariant-only P.O = 0 count is exactly 240, the E8 roots of J_c/sigma pulled back.
+
+**Results at a random c, p = 32003.** Empty at a random (c, p) implies empty for generic c in
+characteristic 0, with high probability: a generic solution would specialize.
+
+- **No purely twisted section with P.O = 0.** So m >= 8.
+- **No purely twisted section with P.O = 1 meeting O over b = 0 or b = infinity** (the
+  sigma-fixed fibres).
+- **Not completed:** poles over a general T-value (P.O = 1..3, 19 unknowns, msolve out of
+  memory), and the full count of all P.O = 0 sections (17 unknowns).
+
+**Status of rho_chi.** Still open: <= 1 rigorously (section 11). If L_chi exists, its minimal
+sections meet O at least once, and not only over the sigma-fixed fibres.
+
+**Next options.**
+1. *Predict m before searching.* Over F_{13^6}, at c = (10, 5), the Artin-Tate formula gives
+   |disc NS| * #Br from the Frobenius data already computed. With NS = U + MW and
+   MW ⊇ E8(3) + A2(m), that pins m up to squares and index. Caveat: the result describes the
+   F_13-bar lattice; if the class there is a reduction artifact, m will look large or erratic in c.
+2. *Shrink the general-pole system.* Fix the pole's T-value by enumerating it over a small prime
+   field, giving 18 unknowns with a cheaper Groebner basis per value. Or eliminate mu by hand
+   (lam divides g2 q^4 + 12 X0^2 - 12 T X1 X2).
