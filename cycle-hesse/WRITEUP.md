@@ -1,12 +1,13 @@
-# cycle-hesse: no seed from curve classes (draft for the upstream discussion)
+##### No seed from curve classes: what fails for cycle-hesse, and what is left
 
-*Draft, not yet posted. Labels: **rigorous** (complete argument plus computation),
+*Prepared with the assistance of an AI agent (Claude Code); computations and arguments by the agent,
+reviewed by me. Labels: **rigorous** (complete argument plus computation),
 **sketch** (argument written out, not independently checked), **evidence** (computational, not proved).
 Nothing here is a certificate or a Lean proof.*
 
-## Summary
+#### Summary
 
-Following the reduction to one seed (benediamond, discussion 340: the rank-76 target sector is
+Following the reduction to one seed (benediamond's first comment above: the rank-76 variation is
 irreducible, so one family of divisors with nonzero Gysin projection suffices), we looked for that
 divisor among the mechanisms that worked for cycle-three. All of them fail for cycle-hesse:
 
@@ -23,7 +24,11 @@ divisor among the mechanisms that worked for cycle-three. All of them fail for c
 What is left is the Abel-Jacobi (extension) term of a horizontal divisor and vertical divisors over
 surfaces outside the discriminant. Details follow.
 
-## Setup
+This is complementary to benediamond's moving-cubic reduction above: that comment isolates an
+integration problem in cone coordinates, while the results here concern which divisors can carry
+the support at all.
+
+#### Setup
 
 Chart: v_i = Y_i/X_i, u = (X0^2 : X1^2 : X2^2), base W = (b, c1, c2) = (v0^2, v1/v0, v2/v0).
 The fourfold fibres over W in plane cubics
@@ -44,7 +49,7 @@ chi = 3 and p_g = 2. Its Jacobian is the cyclic base change T = b^3 of a rationa
 The symmetry sigma: b -> eps b splits H^2 = V_1 (10) + V_eps (12) + V_eps^2 (12). The target's
 character is the eps-part: b e1 db is the holomorphic form in V_eps.
 
-## 1. rho_chi(S_c) = 0 for general (t, c) (rigorous)
+#### 1. rho_chi(S_c) = 0 for general (t, c) (rigorous)
 
 **Method.**
 - Count points on J_c over F_{13^k} for k <= 6, one fibre per Frobenius orbit, with PARI's ellcard.
@@ -78,7 +83,7 @@ from Groebner bases of a collinearity system mod 32003, with positive and negati
 NS(S_c) does not exist, with or without monodromy over the c-plane. This is the mechanism behind
 cycle-three's support.
 
-## 2. The coordinate K3 fibrations (rigorous plus a sketch)
+#### 2. The coordinate K3 fibrations (rigorous plus a sketch)
 
 In v-coordinates the Weierstrass coefficients have degrees (7, 12) in each v_i separately. So
 the surfaces K over the v_i-lines, the other two v's fixed, are **elliptic K3 surfaces**. At random
@@ -109,7 +114,7 @@ of W not covered by section 1.
     only h^2.
   - By cyclic symmetry the same holds for all three coordinate fibrations.
 
-## 3. The discriminant divisor (sketch)
+#### 3. The discriminant divisor (sketch)
 
 D = pi^{-1}(Delta_W) is irreducible, and its general fibre is an irreducible nodal cubic (checked at
 random points, for t = 0 and t = 1). Its resolution is birational to a conic bundle over Delta_W, so
@@ -117,7 +122,7 @@ H^{2,0}(D~) is pulled back from the resolution of Delta_W. Pushing forward throu
 H^{0,2}(W-bar) = 0. So D gives no (3,1) class. The same argument kills any divisor whose general
 fibre over its image in W is rational.
 
-## 4. Bounded searches are uninformative (evidence)
+#### 4. Bounded searches are uninformative (evidence)
 
 We set up the Gauss-Manin form of the support criterion: tau = nabla beta with beta in the rank-2
 system E of the fibre cubics, poles allowed on a surface Sigma ⊂ W. We validated it in all 10
@@ -133,7 +138,7 @@ coefficient directions.
   curve classes on S_c. So a negative result says nothing, and section 1 shows that the horizontal
   mechanism that rescued cycle-three is absent here.
 
-## What remains open
+#### What remains open
 
 - **The Abel-Jacobi / extension term of a horizontal divisor.**
   - Data: a multisection D of the cubic fibration whose sheets differ by non-torsion points, with
@@ -150,7 +155,7 @@ coefficient directions.
 Ideas for a multisection with non-torsion sheet differences, or for a different fibration of the
 fourfold where the target becomes untwisted, would be the most useful input.
 
-## Reproducing
+#### Reproducing
 
 Scripts and logs are in `cycle-hesse/` (NOTES.md sections 6-16):
 
