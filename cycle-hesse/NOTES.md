@@ -357,3 +357,33 @@ Since H^{2,0}(W-bar) = 0, beta is never a pullback from W. Only the individual s
 functions matter, not their trace, and the trace is all that NS(S_c) sees. Multisections whose
 point differences are torsion (the flex 9-section) contribute tr(beta) ^ nabla nu = 0. Hyperplane
 sections contribute only h^2.
+
+## 15. Where the seed can still come from (plan; two inputs checked)
+
+**Checked.**
+- In v-coordinates the target is
+  tau = 2 (v0 + v1 + v2) nabla_t e1 dv0 dv1 dv2, matching A = xy(v0 + v1 + v2) in `vchart.py`.
+  To verify: b = v0^2 and c_i = v_i/v0 give db dc1 dc2 = (2/v0) dv0 dv1 dv2.
+- In v-coordinates, Aw, Bw and Disc have degrees 7, 12, 24 in each v_i separately. So the
+  surfaces over the v_i-lines (the other two v's fixed) are **elliptic K3 surfaces**.
+  At random points mod 32003 (t = 1) they have 24 I1 fibres and a smooth j = 0 fibre at
+  v_i = infinity (the coefficient of v_i^8 in Aw vanishes identically). Trivial lattice U, so
+  rho = 2 + MW rank.
+
+**Candidate mechanisms, in order of how concrete they are.**
+
+1. *Abel-Jacobi horizontal seeds* (sections 9 and 14). Data needed: a multisection D of Z -> W
+   whose sheet differences are non-torsion, with h^{2,0}(D~) >= 6 per character, and a beta in
+   H^{2,0}(D~) satisfying pi_*(beta ^ nabla nu) = tau mod exact, where nu is the normal function
+   3P - H|_C. This is section 10.2 (E_P = H^1(C - P)). Its first test case is cycle-three, but
+   there the multisections are the E8 sections over a W(E8) monodromy cover, so the calibration
+   itself is heavy.
+2. *NS seeds for other fibrations of W.* The b-line (radial) fibration is now excluded. The three
+   coordinate K3 fibrations remain: a sub-local system of MW(K_{v_j, v_k}) over the (v_j, v_k)-plane,
+   with finite monodromy cover B', seeds if H^{2,0}(B') has a part in the target's h-character.
+   First measurement: the generic MW rank of K_{v0,v1}. `sections_k3.py` counts height-4
+   sections; a K3 point count would need k up to about 11 and is out of reach at p = 13. The one
+   run so far, msolve at p = 32003 with 12 unknowns and 1.9 GB, was still going after 60 min
+   when the machine restarted. No result yet.
+3. *Vertical over a surface Sigma not inside Delta_W.* Bounded searches (sections 6 and 7) are
+   uninformative by nature.
