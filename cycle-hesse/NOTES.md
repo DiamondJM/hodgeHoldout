@@ -326,6 +326,13 @@ Frob/p on V_eps itself):
 | (11, 11) | -1                | -1 (x3), e^(5 i pi/3)                |
 | (6, 8)   | -1                | -1 (x2), e^(5 i pi/3)                |
 | **(4, 1)** | 1               | **none**: R = Q conj(Q) is irreducible of degree 24, all roots on the unit circle (1e-61) |
+| (9, 7)   | -1                | -1, e^(5 i pi/3) (x3)                |
+| (3, 2)   | -1                | -1                                   |
+
+**Independent check at c = (4, 1)** (`trace_chunks.py`, `check_k7.py`). Q was rebuilt from
+k <= 6 plus the functional equation. Its prediction for Tr(F^7 | V_eps)/13^7 is
+-(381693752 w + 364569349)/62748517. A separate count over F_{13^7} (63 million fibres, in 48
+resumable chunks) gives exactly this value.
 
 **Consequence (rigorous, unconditional).**
 - At c = (4, 1), every class in NS(J_c over F_13-bar) has Frobenius eigenvalue p times a root of
