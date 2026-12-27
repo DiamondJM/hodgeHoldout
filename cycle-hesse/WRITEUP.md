@@ -1,4 +1,4 @@
-##### No seed from curve classes: what fails for cycle-hesse, and what is left
+### No seed from curve classes: what fails for cycle-hesse, and what is left
 
 *Prepared with the assistance of an AI agent (Claude Code); computations and arguments by the agent,
 reviewed by me. Labels: **rigorous** (complete argument plus computation),
