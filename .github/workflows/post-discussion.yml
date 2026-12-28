@@ -141,7 +141,7 @@ jobs:
                   if c['createdAt'] < since and (c.get('lastEditedAt') or '') < since: return
                   a = (c['author'] or {}).get('login', '?')
                   lines.append(f"{indent}--- {a} {c['createdAt'][:16]} {c['url'].split('#')[-1]} id={c['id']} len={len(c['bodyText'])}")
-                  lines.append(indent + c['bodyText'][:700].replace('\n', ' '))
+                  lines.append(indent + c['bodyText'][:260].replace('\n', ' '))
               for c in d['comments']['nodes']:
                   show(c)
                   for r in c['replies']['nodes']: show(r, '    ')
@@ -159,7 +159,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="post run ${GITHUB_RUN_ID}: exit ${{ steps.post.outputs.rc }}"
-          { echo '```'; cat /tmp/post-out.txt; echo '```'; } > /tmp/issue-body.md
+          { echo '```'; head -c 60000 /tmp/post-out.txt; echo; echo '```'; } > /tmp/issue-body.md
           gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file /tmp/issue-body.md
       - name: Fail if the post failed
         if: steps.post.outputs.rc != '0'
