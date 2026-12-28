@@ -101,3 +101,24 @@ attachment, and none still says "on request" or "inline". The inline-code reply 
 Every live comment has now been edited in the browser (by `benediamond`, or by `DiamondJM` to add the zip to the
 rank-one-biquartic note), **so none of them may be overwritten from the local `comment*.md` files any more**,
 including the tangent-solver note `DC_kwDOVLOOJc4BKauq`.
+
+## State on 2026-12-28
+
+Upstream: 66 of 82 solved, with a changed instance list. `cycle-q2`, `four-plus-two-residual` (2026-12-25),
+`quadric-contact-residual` and `off-paired` (2026-12-27) are now solved. Open instances we touched:
+`one-reflection-skew`, `rank-one-biquartic`, `reflection-coupled-residual`, `klein-coupled-character`,
+`cyclic-triple-residual`. On rank-one-biquartic `benediamond` confirmed our note and states that mixed parity is
+the main open degree-seven problem.
+
+Drafts after a sweep of the threads:
+ * `superseded-comment-cyclic-triple-deg7.md`: NOT to be posted. `hodgepodgeconjecture` (2026-12-03) proved
+   degree at least eight for all denominators on that instance, and later that every denominator of degree at
+   most 11 lies in the Jacobian ideal.
+ * `comment-reflection-coupled-deg7.md` (reply to kejace, node `DC_kwDOVLOOJc4BOFt0`, discussion 154,
+   `D_kwDOVLOOJc4AqS6B`): still new; `kejace` wrote on 2026-12-17 that unrestricted degree seven remains open.
+ * `comment-klein-deg7.md` (reply to kejace, node `DC_kwDOVLOOJc4BNhw5`, discussion 116, `D_kwDOVLOOJc4AqKTc`):
+   still new; the colon sweep there did not examine the Jacobian family.
+ * `comment-skew-deg7.md`: the 26-variable system is still not closed on the thread (kejace closed the Jacobian
+   blocks only), but the thread has moved to other methods; hold it until the 128 GB run reports.
+Both live drafts use `attachments/degree7-characters.zip`. No browser is available to this cloud session, so
+attachments still have to be dropped in by hand.

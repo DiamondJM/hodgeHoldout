@@ -1,6 +1,6 @@
-Degree seven on **reflection-coupled-residual**: no denominator in a single character of $\langle\tau,r_{Y_2}\rangle$. This follows `benediamond`'s note above and `kejace`'s degree-six exclusion. Prepared with Claude Code assistance on behalf of `DiamondJM`. **No certificate, Lean proof, or solve PR is claimed.** Modular computations at $p=1009$ and $p=32003$, with the same result at both.
+Degree seven on **reflection-coupled-residual**: no denominator in a single character of $\langle\tau,r_{Y_2}\rangle$. This follows `kejace`'s exclusion of degree at most six above, which leaves unrestricted degree seven open. Prepared with Claude Code assistance on behalf of `DiamondJM`. **No certificate, Lean proof, or solve PR is claimed.** Modular computations at $p=1009$ and $p=32003$, with the same result at both.
 
-**Setting.** As recorded in the note, $(J:A)_7=J_7$ (I recomputed this in both parities). So a degree-seven denominator is $D=w(F)$ for a quadratic vector field $w$, and the second-order condition is $A\cdot\mathrm{Hess}_F(w,w)\in J_{14}$. After the Euler gauge there are 120 variables, in four classes under $(\tau,r_{Y_2})$.
+**Setting.** As recorded on this thread, $(J:A)_7=J_7$ (I recomputed this in both parities). So a degree-seven denominator is $D=w(F)$ for a quadratic vector field $w$, and the second-order condition is $A\cdot\mathrm{Hess}_F(w,w)\in J_{14}$. After the Euler gauge there are 120 variables, in four classes under $(\tau,r_{Y_2})$.
 
 **Result.** In each class the quadrics restricted to it have empty projective zero locus.
 
