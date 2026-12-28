@@ -122,3 +122,8 @@ Drafts after a sweep of the threads:
    blocks only), but the thread has moved to other methods; hold it until the 128 GB run reports.
 Both live drafts use `attachments/degree7-characters.zip`. No browser is available to this cloud session, so
 attachments still have to be dropped in by hand.
+
+Posted on 2026-12-28, both as replies to `kejace`: the reflection-coupled-residual note (node
+`DC_kwDOVLOOJc4BPf1h`, discussion 154, discussioncomment-20839777) and the klein-coupled-character note (node
+`DC_kwDOVLOOJc4BPf1w`, discussion 116, discussioncomment-20839792). Each refers to an attached
+`degree7-characters.zip`, to be dropped in by hand from `attachments/`.
